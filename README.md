@@ -11,6 +11,10 @@ Users can add their email in Settings to get a daily reminder between 7:30 and 8
 
 Each day can also have a short journal entry (a "check-in"), independent of the drink count. Days with a check-in show a small dot on the calendar. The **Check-ins** tab lists every entry by date, sortable by most recent or oldest.
 
+## Demo mode
+
+The login and register pages have a **Try the demo** button, so you can see the app without signing up. Each click creates a private, throwaway account with about 4 months of randomized sample drink counts and check-ins. Visitors can edit freely without affecting each other. Demo accounts can't set up email reminders. They're deleted when the visitor logs out, and any left over are removed after 24 hours (old ones get cleaned up whenever a new demo starts).
+
 ## Run locally
 
 ```bash

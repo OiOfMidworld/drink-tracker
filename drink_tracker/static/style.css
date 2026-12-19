@@ -483,3 +483,34 @@ table.calendar th {
 .empty-state {
   color: var(--text-muted);
 }
+
+.demo-cta {
+  margin-top: 1.2rem;
+  text-align: center;
+}
+
+.demo-cta-divider {
+  display: block;
+  margin-bottom: 0.8rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.demo-banner {
+  padding: 0.6rem 1.5rem;
+  background: #fff8e1;
+  border-bottom: 1px solid #f3e1a6;
+  color: #6b5200;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.demo-banner a {
+  margin-left: 0.4rem;
+  color: var(--accent);
+  font-weight: 600;
+}

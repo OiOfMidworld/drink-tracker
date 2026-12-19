@@ -45,5 +45,9 @@ def login():
 @bp.route("/logout")
 @login_required
 def logout():
+    user = current_user._get_current_object()
     logout_user()
+    if user.is_demo:
+        db.session.delete(user)  # demo accounts are throwaway; cascades to their entries
+        db.session.commit()
     return redirect(url_for("auth.login"))

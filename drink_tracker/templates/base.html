@@ -12,13 +12,21 @@
     <a class="brand" href="{{ url_for('main.index') if current_user.is_authenticated else url_for('auth.login') }}">Drink Tracker</a>
     {% if current_user.is_authenticated %}
       <nav>
-        <span class="username">{{ current_user.username }}</span>
+        <span class="username">{{ "Demo" if current_user.is_demo else current_user.username }}</span>
         <a href="{{ url_for('main.checkins') }}">Check-ins</a>
         <a href="{{ url_for('main.settings') }}">Settings</a>
         <a href="{{ url_for('auth.logout') }}">Log out</a>
       </nav>
     {% endif %}
   </header>
+
+  {% if current_user.is_authenticated and current_user.is_demo %}
+    <div class="demo-banner">
+      You're exploring a demo account with sample data — feel free to click any day and edit it.
+      Changes are discarded when you log out.
+      <a href="{{ url_for('auth.logout') }}">Exit demo</a>
+    </div>
+  {% endif %}
 
   <main class="container">
     {% with messages = get_flashed_messages(with_categories=true) %}

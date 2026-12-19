@@ -36,7 +36,7 @@ def send_reminders():
     sent = 0
     errors = []
     try:
-        users = User.query.filter(User.email.isnot(None), User.email != "").all()
+        users = User.query.filter(User.email.isnot(None), User.email != "", User.is_demo.is_(False)).all()
         for user in users:
             if user.last_reminder_sent_date == today_local:
                 continue

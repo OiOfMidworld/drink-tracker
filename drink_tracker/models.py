@@ -32,6 +32,8 @@ class User(UserMixin, db.Model):
     password_hash = db.Column(db.String(255), nullable=False)
     email = db.Column(db.String(255), nullable=True)
     last_reminder_sent_date = db.Column(db.Date, nullable=True)
+    is_demo = db.Column(db.Boolean, nullable=False, default=False, server_default=db.false())
+    created_at = db.Column(db.DateTime, nullable=True, default=datetime.utcnow)
     entries = db.relationship(
         "Entry", backref="user", lazy=True, cascade="all, delete-orphan"
     )

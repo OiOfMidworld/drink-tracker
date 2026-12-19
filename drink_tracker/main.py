@@ -115,6 +115,9 @@ def calendar_view(year, month):
 @login_required
 def settings():
     form = SettingsForm(obj=current_user)
+    if current_user.is_demo and request.method == "POST":
+        flash("Email reminders are disabled for demo accounts.", "error")
+        return redirect(url_for("main.settings"))
     if form.validate_on_submit():
         current_user.email = form.email.data or None
         db.session.commit()

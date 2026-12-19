@@ -17,6 +17,14 @@
       </div>
       {{ form.submit(class="btn btn-primary") }}
     </form>
+    <div class="demo-cta">
+      <span class="demo-cta-divider">or</span>
+      <form method="POST" action="{{ url_for('demo.start_demo') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+        <button type="submit" class="btn btn-secondary btn-block">Try the demo — no sign-up</button>
+      </form>
+      <p class="field-hint">Opens a private sandbox account with a few months of sample data.</p>
+    </div>
     <p class="auth-switch">No account yet? <a href="{{ url_for('auth.register') }}">Register here</a>.</p>
   </div>
 {% endblock %}

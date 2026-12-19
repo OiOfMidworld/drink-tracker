@@ -17,6 +17,8 @@ csrf = CSRFProtect()
 _USER_COLUMN_MIGRATIONS = {
     "email": 'ALTER TABLE "user" ADD COLUMN email VARCHAR(255)',
     "last_reminder_sent_date": 'ALTER TABLE "user" ADD COLUMN last_reminder_sent_date DATE',
+    "is_demo": 'ALTER TABLE "user" ADD COLUMN is_demo BOOLEAN NOT NULL DEFAULT FALSE',
+    "created_at": 'ALTER TABLE "user" ADD COLUMN created_at TIMESTAMP',
 }
 
 
@@ -73,10 +75,12 @@ def create_app():
         return User.query.get(int(user_id))
 
     from .auth import bp as auth_bp
+    from .demo import bp as demo_bp
     from .main import bp as main_bp
     from .tasks import bp as tasks_bp
 
     app.register_blueprint(auth_bp)
+    app.register_blueprint(demo_bp)
     app.register_blueprint(main_bp)
     app.register_blueprint(tasks_bp)
     csrf.exempt(tasks_bp)
